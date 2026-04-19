@@ -1,0 +1,332 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>beta book</title>
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <div class="topo-shell">
+      <div class="topo-overlay"></div>
+
+      <header class="site-header">
+        <div class="brand-lockup">
+          <p class="eyebrow">climbing beta notebook</p>
+          <h1>beta book</h1>
+        </div>
+
+        <nav class="main-nav" aria-label="Primary">
+          <button class="nav-tab" data-view="community">Community Beta</button>
+          <button class="nav-tab" data-view="my-beta">My Beta</button>
+          <button class="nav-tab" data-view="builder">Build Beta</button>
+          <button class="nav-tab" data-view="profile">Profile</button>
+          <button class="nav-tab is-active" data-view="login" id="authNavButton">Login</button>
+        </nav>
+      </header>
+
+      <main class="app-grid">
+        <section class="hero-panel">
+          <p class="hero-kicker">Keep your own beta. Share only what you want.</p>
+          <h2>Track personal sequences and search public beta from other climbers.</h2>
+          <p class="hero-copy">
+            Beta book now keeps a profile for each climber, separates your saved beta from community beta, and lets you
+            make your profile private when you do not want others to see your entries.
+          </p>
+
+          <div class="hero-stats">
+            <article>
+              <span>Profile Data</span>
+              <strong>Name, build, privacy</strong>
+            </article>
+            <article>
+              <span>Private Space</span>
+              <strong>Your own beta log</strong>
+            </article>
+            <article>
+              <span>Public Search</span>
+              <strong>Only shared beta appears</strong>
+            </article>
+          </div>
+
+          <div class="feature-list">
+            <div>
+              <p class="feature-title">My beta</p>
+              <p>Keep your own climb notes, photos, stamps, and videos tied to your profile.</p>
+            </div>
+            <div>
+              <p class="feature-title">Community beta</p>
+              <p>Search beta from other climbers only when they allow their profile to stay public.</p>
+            </div>
+            <div>
+              <p class="feature-title">Privacy control</p>
+              <p>Switch your profile to private and your beta disappears from other users’ search results.</p>
+            </div>
+          </div>
+        </section>
+
+        <section class="content-panel">
+          <div class="panel-view" id="view-login">
+            <div class="panel-heading">
+              <p class="eyebrow">account</p>
+              <h3 id="loginTitle">Log in to access beta</h3>
+            </div>
+
+            <form id="loginForm" class="stack-form">
+              <label class="field">
+                <span>Account name</span>
+                <input id="usernameInput" type="text" placeholder="graniteghost" required />
+              </label>
+
+              <label class="field">
+                <span>Password</span>
+                <input id="passwordInput" type="password" placeholder="password" required />
+              </label>
+
+              <div class="form-actions">
+                <button class="primary-button" type="submit" id="loginButton">Log in</button>
+              </div>
+            </form>
+
+            <div class="submission-card auth-card">
+              <p class="meta-line">Access</p>
+              <h4 id="loginCardTitle">Profile and beta tools are member-only</h4>
+              <p id="loginMessage">
+                Log in to manage your profile, keep private beta, and search public beta shared by other climbers.
+              </p>
+            </div>
+          </div>
+
+          <div class="panel-view is-hidden" id="view-profile">
+            <div class="panel-heading">
+              <p class="eyebrow">profile</p>
+              <h3>Climber profile</h3>
+            </div>
+
+            <form id="profileForm" class="stack-form">
+              <div class="field-grid">
+                <label class="field">
+                  <span>Name</span>
+                  <input id="profileNameInput" type="text" placeholder="Alex Doe" required />
+                </label>
+
+                <label class="field">
+                  <span>Account name</span>
+                  <input id="profileAccountInput" type="text" placeholder="graniteghost" required />
+                </label>
+              </div>
+
+              <div class="field-grid field-grid-three">
+                <label class="field">
+                  <span>Height</span>
+                  <input id="profileHeightInput" type="text" placeholder="5'10&quot;" />
+                </label>
+
+                <label class="field">
+                  <span>Ape index</span>
+                  <input id="profileApeIndexInput" type="text" placeholder="+2&quot;" />
+                </label>
+
+                <label class="field">
+                  <span>Age</span>
+                  <input id="profileAgeInput" type="number" min="0" placeholder="29" />
+                </label>
+              </div>
+
+              <div class="field-grid">
+                <label class="field">
+                  <span>Gender</span>
+                  <input id="profileGenderInput" type="text" placeholder="Woman, man, non-binary, etc." />
+                </label>
+
+                <label class="toggle-field" for="profilePrivateInput">
+                  <span>Privacy</span>
+                  <div class="toggle-row">
+                    <input id="profilePrivateInput" type="checkbox" />
+                    <span>Make my profile private so other climbers cannot see my beta.</span>
+                  </div>
+                </label>
+              </div>
+
+              <div class="form-actions">
+                <button class="primary-button" type="submit">Save profile</button>
+              </div>
+            </form>
+
+            <div class="submission-card" id="profileSummaryCard"></div>
+          </div>
+
+          <div class="panel-view is-hidden" id="view-community">
+            <div class="panel-heading">
+              <p class="eyebrow">community beta</p>
+              <h3>Search public beta from other climbers</h3>
+            </div>
+
+            <label class="field">
+              <span>Search route names, locations, grades, or move notes</span>
+              <input id="searchInput" type="search" placeholder="Try: heel hook bishop V5 crimp bump" />
+            </label>
+
+            <div class="search-chips">
+              <button class="chip" data-term="heel hook">heel hook</button>
+              <button class="chip" data-term="slab">slab</button>
+              <button class="chip" data-term="overhang">overhang</button>
+              <button class="chip" data-term="foot swap">foot swap</button>
+            </div>
+
+            <div class="results-list" id="resultsList"></div>
+          </div>
+
+          <div class="panel-view is-hidden" id="view-my-beta">
+            <div class="panel-heading">
+              <p class="eyebrow">my beta</p>
+              <h3>Your saved beta cards</h3>
+            </div>
+
+            <div class="submission-card" id="myBetaInfoCard"></div>
+            <div class="results-list" id="myBetaList"></div>
+          </div>
+
+          <div class="panel-view is-hidden" id="view-builder">
+            <div class="panel-heading">
+              <p class="eyebrow">new beta entry</p>
+              <h3>Build a climb beta card</h3>
+            </div>
+
+            <form id="betaForm" class="stack-form">
+              <div class="field-grid">
+                <label class="field">
+                  <span>Climb name</span>
+                  <input id="routeInput" type="text" placeholder="Midnight Lightning" required />
+                </label>
+
+                <label class="field">
+                  <span>Grade</span>
+                  <input id="gradeInput" type="text" placeholder="V8 / 5.12a" />
+                </label>
+              </div>
+
+              <div class="field-grid">
+                <label class="field">
+                  <span>Area / crag</span>
+                  <input id="locationInput" type="text" placeholder="Camp 4" required />
+                </label>
+
+                <label class="field">
+                  <span>Style / angle</span>
+                  <input id="styleInput" type="text" placeholder="Boulder, overhang, compression" />
+                </label>
+              </div>
+
+              <label class="field">
+                <span>Sequence summary</span>
+                <textarea
+                  id="detailsInput"
+                  rows="4"
+                  placeholder="Describe the overall sequence, crux idea, and any condition notes."
+                ></textarea>
+              </label>
+
+              <div class="media-grid">
+                <label class="field upload-field">
+                  <span>Climb photo</span>
+                  <input id="imageInput" type="file" accept="image/*" />
+                  <small>Upload one wall photo, then draw directly on it.</small>
+                </label>
+
+                <label class="field upload-field">
+                  <span>Videos</span>
+                  <input id="videoInput" type="file" accept="video/*" multiple />
+                  <small>Optional: attach attempt clips or a send video.</small>
+                </label>
+              </div>
+
+              <div class="move-list" id="draftVideoList">
+                <p class="submission-empty">No videos selected yet.</p>
+              </div>
+
+              <section class="annotator-card">
+                <div class="annotator-heading">
+                  <div>
+                    <p class="eyebrow">annotate</p>
+                    <h4>Photo markup</h4>
+                  </div>
+
+                  <div class="toolbar">
+                    <div class="tool-mode-group" role="group" aria-label="Markup mode">
+                      <button class="tool-mode-button is-active" type="button" data-tool-mode="draw">Draw</button>
+                      <button class="tool-mode-button" type="button" data-tool-mode="stamp">Stamp</button>
+                    </div>
+                    <label>
+                      <span>Color</span>
+                      <input id="brushColor" type="color" value="#ff6b35" />
+                    </label>
+                    <label>
+                      <span>Size</span>
+                      <input id="brushSize" type="range" min="2" max="18" value="5" />
+                    </label>
+                    <div class="stamp-group" role="group" aria-label="Stamp selection">
+                      <button class="stamp-button is-active" type="button" data-stamp="RH">RH</button>
+                      <button class="stamp-button" type="button" data-stamp="LH">LH</button>
+                      <button class="stamp-button" type="button" data-stamp="RF">RF</button>
+                      <button class="stamp-button" type="button" data-stamp="LF">LF</button>
+                    </div>
+                    <p class="stamp-help" id="stampHelp">Click a stamp on the photo, then choose a new hand or foot label.</p>
+                    <button class="ghost-button" type="button" id="removeStampButton" disabled>Remove selected stamp</button>
+                    <button class="ghost-button" type="button" id="clearDrawingButton">Clear drawing</button>
+                  </div>
+                </div>
+
+                <div class="canvas-shell">
+                  <canvas id="annotationCanvas" width="960" height="640" aria-label="Climb photo annotation area"></canvas>
+                  <div class="canvas-empty" id="canvasEmpty">
+                    Upload a climb photo to start drawing hand bumps, feet, and body positions.
+                  </div>
+                </div>
+              </section>
+
+              <section class="move-builder">
+                <div class="annotator-heading">
+                  <div>
+                    <p class="eyebrow">sequence notes</p>
+                    <h4>Move-by-move comments</h4>
+                  </div>
+                </div>
+
+                <div class="move-entry">
+                  <label class="field">
+                    <span>Movement cue</span>
+                    <input id="moveTitleInput" type="text" placeholder="Right hand bump to sidepull" />
+                  </label>
+                  <label class="field">
+                    <span>Comment</span>
+                    <textarea
+                      id="moveCommentInput"
+                      rows="3"
+                      placeholder="Lead with the right hip, keep pressure through the left toe, then bump fast."
+                    ></textarea>
+                  </label>
+                  <button class="ghost-button" type="button" id="addMoveButton">Add move note</button>
+                </div>
+
+                <div class="move-list" id="moveList">
+                  <p class="submission-empty">No move notes added yet.</p>
+                </div>
+              </section>
+
+              <div class="form-actions">
+                <button class="primary-button" type="submit">Save beta entry</button>
+              </div>
+            </form>
+
+            <div class="submission-card" id="submissionCard">
+              <p class="submission-empty">No climb beta saved this session yet.</p>
+            </div>
+          </div>
+        </section>
+      </main>
+    </div>
+
+    <script src="./app.js"></script>
+  </body>
+</html>
